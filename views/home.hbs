@@ -1,0 +1,35 @@
+<h1>Persistent Todo App</h1>
+
+<form action="/todos" method="POST">
+  <input type="text" name="text" placeholder="Enter a todo" required>
+  <button type="submit">Add Todo</button>
+</form>
+
+<hr>
+
+{{#if todos.length}}
+  <ul>
+    {{#each todos}}
+      <li>
+        {{#if this.completed}}
+          <s>{{this.text}}</s>
+        {{else}}
+          {{this.text}}
+        {{/if}}
+
+        <form action="/todos/{{#if this.id}}{{this.id}}{{else}}{{this._id}}{{/if}}?_method=PUT" method="POST" style="display:inline;">
+          <input type="hidden" name="completed" value="{{#if this.completed}}false{{else}}true{{/if}}">
+          <button type="submit">
+            {{#if this.completed}}Undo{{else}}Complete{{/if}}
+          </button>
+        </form>
+
+        <form action="/todos/{{#if this.id}}{{this.id}}{{else}}{{this._id}}{{/if}}?_method=DELETE" method="POST" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>No todos yet.</p>
+{{/if}}
